@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reverse String Web</title>
+    <style>
+        /* Estilos generales CSS */
+        :root {
+            --primary-color: #BB86FC; /* Morado material design */
+            --secondary-color: #03DAC6; /* Verde azulado material design */
+            --background-color: #121212; /* Fondo oscuro material design */
+            --surface-color: #1E1E1E; /* Superficie oscura material design */
+            --text-color: #FFFFFF; /* Texto blanco */
+            --text-muted-color: #B3B3B3; /* Texto atenuado */
+            --font-family: 'Montserrat', sans-serif; /* Fuente Montserrat */
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--background-color);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* Título principal */
+        h1 {
+            color: var(--primary-color);
+            text-align: center;
+            margin-top: 20px;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            letter-spacing: 1px;
+        }
+
+        /* Descripción */
+        .description {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--text-muted-color);
+            font-size: 1.1em;
+            max-width: 600px;
+        }
+
+        /* Contenedor principal de la entrada y salida */
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: var(--surface-color);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 500px;
+            box-sizing: border-box;
+        }
+
+        /* Caja de texto (input) */
+        .input-box {
+            width: 100%;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            border: none;
+            border-radius: 5px;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            font-size: 1.2em;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+            outline: none; /* Elimina el borde azul por defecto al enfocar */
+        }
+
+        /* Estilo al enfocar la caja de texto */
+        .input-box:focus {
+            border: 2px solid var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(187, 134, 252, 0.5); /* Sombra suave de enfoque */
+        }
+
+        /* Área donde se muestra el resultado */
+        #outputResult {
+            width: 100%;
+            padding: 15px 20px;
+            margin-top: 10px; /* Espacio entre la entrada y la salida */
+            border-radius: 5px;
+            background-color: var(--surface-color); /* Fondo ligeramente diferente para la salida */
+            color: var(--secondary-color); /* Color destacado para el resultado */
+            font-size: 1.2em;
+            text-align: center;
+            min-height: 50px; /* Altura mínima para que se vea incluso si está vacío */
+            box-sizing: border-box;
+            word-break: break-all; /* Para que los textos largos se corten */
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: auto; /* Empuja el footer hacia abajo */
+            padding: 20px;
+            color: var(--text-muted-color);
+            font-size: 0.9em;
+            text-align: center;
+            width: 100%;
+        }
+
+        /* Media Query para pantallas pequeñas */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2em;
+            }
+            .container {
+                padding: 20px;
+            }
+            .input-box, #outputResult {
+                font-size: 1.1em;
+            }
+        }
+    </style>
+    <!-- Fuente Montserrat desde Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <h1>Inversor de Cadenas de Texto</h1>
+    </header>
+
+    <p class="description">
+        Introduce cualquier texto en la caja de abajo y lo verás invertido en tiempo real. ¡Una herramienta simple para darle la vuelta a tus palabras!
+    </p>
+
+    <main class="container">
+        <input type="text" id="inputText" class="input-box" placeholder="Escribe algo aquí..." maxlength="300">
+        <div id="outputResult"></div>
+    </main>
+
+    <footer>
+        Javier Villarroel Marzo 2026
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
